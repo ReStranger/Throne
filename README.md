@@ -52,7 +52,6 @@ Various formats are supported, including share links, JSON array of outbounds an
 - [simple-protobuf](https://github.com/tonda-kriz/simple-protobuf)
 - [fkYAML](https://github.com/fktn-k/fkYAML)
 - [quirc](https://github.com/dlbeer/quirc)
-- [QHotkey](https://github.com/Skycoder42/QHotkey)
 
 ## FAQ
 **How does this project differ from the original Nekoray?** <br/>

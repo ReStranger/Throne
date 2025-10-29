@@ -577,41 +577,6 @@
     </message>
 </context>
 <context>
-    <name>DialogHotkey</name>
-    <message>
-        <source>Hotkey</source>
-        <translation>热键</translation>
-    </message>
-    <message>
-        <source>Global</source>
-        <translation>全局</translation>
-    </message>
-    <message>
-        <source>Show groups</source>
-        <translation>显示分组</translation>
-    </message>
-    <message>
-        <source>Show routes</source>
-        <translation>显示路由</translation>
-    </message>
-    <message>
-        <source>Trigger main window</source>
-        <translation>显示/隐藏主窗口</translation>
-    </message>
-    <message>
-        <source>Proxy mode</source>
-        <translation>代理模式</translation>
-    </message>
-    <message>
-        <source>Toggle System Proxy</source>
-        <translation>切换系统代理</translation>
-    </message>
-    <message>
-        <source>Shortcuts</source>
-        <translation>快捷键</translation>
-    </message>
-</context>
-<context>
     <name>DialogManageGroups</name>
     <message>
         <source>Groups</source>
@@ -1649,10 +1614,6 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     <message>
         <source>New profile</source>
         <translation>手动新建配置档</translation>
-    </message>
-    <message>
-        <source>Hotkey Settings</source>
-        <translation>热键设置</translation>
     </message>
     <message>
         <source>QR Code and link</source>

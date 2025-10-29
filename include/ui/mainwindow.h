@@ -79,8 +79,6 @@ public:
 
     void start_select_mode(QObject *context, const std::function<void(int)> &callback);
 
-    void RegisterHotkey(bool unregister);
-
     bool StopVPNProcess();
 
     void UpdateConnectionList(const QMap<QString, Stats::ConnectionMetadata>& toUpdate, const QMap<QString, Stats::ConnectionMetadata>& toAdd);
@@ -112,8 +110,6 @@ private slots:
     void on_menu_routing_settings_triggered();
 
     void on_menu_vpn_settings_triggered();
-
-    void on_menu_hotkey_settings_triggered();
 
     void on_menu_add_from_input_triggered();
 
@@ -241,8 +237,6 @@ private:
     void dropEvent(QDropEvent* event) override;
 
     //
-
-    void HotkeyEvent(const QString &key);
 
     void RegisterHiddenMenuShortcuts(bool unregister = false);
 

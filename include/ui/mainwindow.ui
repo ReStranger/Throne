@@ -595,7 +595,6 @@
     <addaction name="menu_basic_settings"/>
     <addaction name="menu_routing_settings"/>
     <addaction name="menu_vpn_settings"/>
-    <addaction name="menu_hotkey_settings"/>
     <addaction name="menu_open_config_folder"/>
    </widget>
    <widget class="QMenu" name="menu_server">
@@ -861,11 +860,6 @@
    </property>
    <property name="shortcut">
     <string notr="true">Ctrl+Shift+F</string>
-   </property>
-  </action>
-  <action name="menu_hotkey_settings">
-   <property name="text">
-    <string>Hotkey Settings</string>
    </property>
   </action>
   <action name="menu_select_all">

@@ -13,7 +13,6 @@
 #include "include/ui/group/dialog_manage_groups.h"
 #include "include/ui/setting/dialog_manage_routes.h"
 #include "include/ui/setting/dialog_vpn_settings.h"
-#include "include/ui/setting/dialog_hotkey.h"
 
 #include "3rdparty/qrcodegen.hpp"
 #include "3rdparty/qv2ray/v2/ui/LogHighlighter.hpp"
@@ -52,7 +51,6 @@
 #include <QToolTip>
 #include <QMimeData>
 #include <random>
-#include <3rdparty/QHotkey/qhotkey.h>
 #include <3rdparty/qv2ray/v2/proxy/QvProxyConfigurator.hpp>
 #include <include/global/HTTPRequestHelper.hpp>
 #include "include/global/DeviceDetailsHelper.hpp"
@@ -203,9 +201,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     ui->label_inbound->installEventFilter(this);
     ui->splitter->installEventFilter(this);
     ui->tabWidget->installEventFilter(this);
-    //
-    RegisterHotkey(false);
-    //
+
     auto last_size = Configs::dataStore->mw_size.split("x");
     if (last_size.length() == 2) {
         auto w = last_size[0].toInt();
@@ -913,18 +909,6 @@ void MainWindow::on_menu_vpn_settings_triggered() {
     USE_DIALOG(DialogVPNSettings)
 }
 
-void MainWindow::on_menu_hotkey_settings_triggered() {
-    if (dialog_is_using) return;
-    dialog_is_using = true;
-    auto dialog = new DialogHotkey(this, getActionsForShortcut());
-    connect(dialog, &QDialog::finished, this, [=,this]
-    {
-        dialog->deleteLater();
-        dialog_is_using = false;
-    });
-    dialog->show();
-}
-
 void MainWindow::on_commitDataRequest() {
     qDebug() << "Start of data save";
     //
@@ -964,7 +948,6 @@ void MainWindow::prepare_exit()
     Configs::dataStore->prepare_exit = true;
     //
     RegisterHiddenMenuShortcuts(true);
-    RegisterHotkey(true);
     if (Configs::dataStore->system_dns_set) set_system_dns(false, false);
     set_spmode_system_proxy(false, false);
     //
@@ -2362,42 +2345,6 @@ void MainWindow::start_select_mode(QObject *context, const std::function<void(in
 
 inline QJsonArray last_arr; // format is nekoray_connections_json
 
-// Hotkey
-
-inline QList<std::shared_ptr<QHotkey>> RegisteredHotkey;
-
-void MainWindow::RegisterHotkey(bool unregister) {
-    while (!RegisteredHotkey.isEmpty()) {
-        auto hk = RegisteredHotkey.takeFirst();
-        hk->deleteLater();
-    }
-    if (unregister || Configs::dataStore->prepare_exit) return;
-
-    QStringList regstr{
-        Configs::dataStore->hotkey_mainwindow,
-        Configs::dataStore->hotkey_group,
-        Configs::dataStore->hotkey_route,
-        Configs::dataStore->hotkey_system_proxy_menu,
-        Configs::dataStore->hotkey_toggle_system_proxy,
-    };
-
-    for (const auto &key: regstr) {
-        if (key.isEmpty()) continue;
-        if (regstr.count(key) > 1) return; // Conflict hotkey
-    }
-    for (const auto &key: regstr) {
-        QKeySequence k(key);
-        if (k.isEmpty()) continue;
-        auto hk = std::make_shared<QHotkey>(k, true);
-        if (hk->isRegistered()) {
-            RegisteredHotkey += hk;
-            connect(hk.get(), &QHotkey::activated, this, [=,this] { HotkeyEvent(key); });
-        } else {
-            hk->deleteLater();
-        }
-    }
-}
-
 void MainWindow::RegisterHiddenMenuShortcuts(bool unregister) {
     for (const auto s : hiddenMenuShortcuts) s->deleteLater();
     hiddenMenuShortcuts.clear();
@@ -2463,24 +2410,6 @@ void MainWindow::loadShortcuts()
     }
 
     RegisterHiddenMenuShortcuts();
-}
-
-
-void MainWindow::HotkeyEvent(const QString &key) {
-    if (key.isEmpty()) return;
-    runOnUiThread([=,this] {
-        if (key == Configs::dataStore->hotkey_mainwindow) {
-            tray->activated(QSystemTrayIcon::ActivationReason::Trigger);
-        } else if (key == Configs::dataStore->hotkey_group) {
-            on_menu_manage_groups_triggered();
-        } else if (key == Configs::dataStore->hotkey_route) {
-            on_menu_routing_settings_triggered();
-        } else if (key == Configs::dataStore->hotkey_system_proxy_menu) {
-            ui->menu_spmode->popup(QCursor::pos());
-        } else if (key == Configs::dataStore->hotkey_toggle_system_proxy) {
-            toggle_system_proxy();
-        }
-    });
 }
 
 bool MainWindow::StopVPNProcess() {

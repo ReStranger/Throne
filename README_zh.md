@@ -46,7 +46,6 @@
 - [simple-protobuf](https://github.com/tonda-kriz/simple-protobuf)
 - [fkYAML](https://github.com/fktn-k/fkYAML)
 - [quirc](https://github.com/dlbeer/quirc)
-- [QHotkey](https://github.com/Skycoder42/QHotkey)
 
 ## FAQ
 **这个项目与原始的 Nekoray 有什么不同？** <br/>

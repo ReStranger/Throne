@@ -583,41 +583,6 @@
     </message>
 </context>
 <context>
-    <name>DialogHotkey</name>
-    <message>
-        <source>Hotkey</source>
-        <translation>Горячие клавиши</translation>
-    </message>
-    <message>
-        <source>Show routes</source>
-        <translation>Показать маршруты</translation>
-    </message>
-    <message>
-        <source>Show groups</source>
-        <translation>Показать группы</translation>
-    </message>
-    <message>
-        <source>Trigger main window</source>
-        <translation>Показать главное окно</translation>
-    </message>
-    <message>
-        <source>Proxy mode</source>
-        <translation>Режим прокси</translation>
-    </message>
-    <message>
-        <source>Toggle System Proxy</source>
-        <translation>Вкл. системный прокси</translation>
-    </message>
-    <message>
-        <source>Global</source>
-        <translation>Глобальные</translation>
-    </message>
-    <message>
-        <source>Shortcuts</source>
-        <translation>Горячие клавиши</translation>
-    </message>
-</context>
-<context>
     <name>DialogManageGroups</name>
     <message>
         <source>Groups</source>
@@ -1643,10 +1608,6 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     <message>
         <source>Full Test</source>
         <translation>Полный тест</translation>
-    </message>
-    <message>
-        <source>Hotkey Settings</source>
-        <translation>Настройки горячих клавиш</translation>
     </message>
     <message>
         <source>Select All</source>

@@ -174,13 +174,6 @@ namespace Configs {
         // System dns
         bool system_dns_set = false;
 
-        // Hotkey
-        QString hotkey_mainwindow = "";
-        QString hotkey_group = "";
-        QString hotkey_route = "";
-        QString hotkey_system_proxy_menu = "";
-        QString hotkey_toggle_system_proxy = "";
-
         // Core
         int core_box_clash_api = -9090;
         QString core_box_clash_listen_addr = "127.0.0.1";

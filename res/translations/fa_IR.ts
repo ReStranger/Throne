@@ -584,41 +584,6 @@
     </message>
 </context>
 <context>
-    <name>DialogHotkey</name>
-    <message>
-        <source>Hotkey</source>
-        <translation>کلید میانبر</translation>
-    </message>
-    <message>
-        <source>Show routes</source>
-        <translation>مسیرها را نمایش بده</translation>
-    </message>
-    <message>
-        <source>Show groups</source>
-        <translation>نمایش گروه ها</translation>
-    </message>
-    <message>
-        <source>Trigger main window</source>
-        <translation>نمایش پنجره اصلی</translation>
-    </message>
-    <message>
-        <source>Proxy mode</source>
-        <translation>حالت پروکسی</translation>
-    </message>
-    <message>
-        <source>Toggle System Proxy</source>
-        <translation>تغییر وضعیت پروکسی سیستم</translation>
-    </message>
-    <message>
-        <source>Global</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Shortcuts</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>DialogManageGroups</name>
     <message>
         <source>Groups</source>
@@ -1637,10 +1602,6 @@ https://matsuridayo.github.io/n-configuration/#vpn-tun</translation>
     <message>
         <source>Full Test</source>
         <translation>تست کامل</translation>
-    </message>
-    <message>
-        <source>Hotkey Settings</source>
-        <translation>تنظیمات کلید میانبر</translation>
     </message>
     <message>
         <source>Select All</source>

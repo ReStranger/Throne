@@ -268,11 +268,6 @@ namespace Configs {
         _add(new configItem("font_size", &font_size, itemType::integer));
         _add(new configItem("spmode2", &remember_spmode, itemType::stringList));
         _add(new configItem("skip_cert", &skip_cert, itemType::boolean));
-        _add(new configItem("hk_mw", &hotkey_mainwindow, itemType::string));
-        _add(new configItem("hk_group", &hotkey_group, itemType::string));
-        _add(new configItem("hk_route", &hotkey_route, itemType::string));
-        _add(new configItem("hk_spmenu", &hotkey_system_proxy_menu, itemType::string));
-        _add(new configItem("hk_toggle", &hotkey_toggle_system_proxy, itemType::string));
         _add(new configItem("fakedns", &fake_dns, itemType::boolean));
         _add(new configItem("active_routing", &active_routing, itemType::string));
         _add(new configItem("mw_size", &mw_size, itemType::string));
